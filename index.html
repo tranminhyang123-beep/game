@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💍 Love Game Ultra Pro</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:"Segoe UI", sans-serif;
+    background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* INTRO */
+#intro{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,0.6);
+    color:white;
+    z-index:10;
+    text-align:center;
+    transition:1s;
+}
+
+#intro button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* CARD */
+.card{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:90%;
+    max-width:600px;
+    background:rgba(255,255,255,0.92);
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    display:none;
+    box-shadow:0 20px 60px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+.title{
+    font-size:26px;
+    font-weight:bold;
+    color:#ff4d6d;
+    margin-bottom:20px;
+}
+
+/* BUTTON */
+.btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    margin:10px;
+    cursor:pointer;
+}
+
+.yes{
+    background:#ff4d6d;
+    color:white;
+    box-shadow:0 0 20px rgba(255,77,109,0.4);
+}
+
+.no{
+    background:#444;
+    color:white;
+    position:absolute;
+    top:60%;
+    left:55%;
+    transition:0.12s ease;
+}
+
+/* RESULT */
+#result{
+    display:none;
+    margin-top:20px;
+    font-size:18px;
+    line-height:1.7;
+    animation:fade 1s ease;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+/* RING */
+.ring{
+    font-size:70px;
+    animation:ring 1.3s infinite;
+    filter:drop-shadow(0 0 10px #ff4d6d);
+}
+
+@keyframes ring{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.25) rotate(8deg);}
+}
+
+/* LETTER */
+#letter{
+    display:none;
+    margin-top:15px;
+    padding:15px;
+    border:2px dashed #ff4d6d;
+    border-radius:15px;
+    animation:open 1s ease;
+}
+
+@keyframes open{
+    from{transform:scale(0);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+/* HEART */
+.heart{
+    position:absolute;
+    bottom:-50px;
+    animation:float 4s linear forwards;
+    font-size:18px;
+}
+
+@keyframes float{
+    to{transform:translateY(-120vh);opacity:0;}
+}
+
+/* CONFETTI */
+.confetti{
+    position:absolute;
+    width:8px;
+    height:8px;
+    top:-10px;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+    to{transform:translateY(120vh) rotate(720deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎬 INTRO -->
+<div id="intro">
+    <h1>💍 Một câu hỏi rất quan trọng...</h1>
+    <button onclick="startGame()">Bắt đầu 💖</button>
+</div>
+
+<audio id="music" loop>
+    <source src="'một đời' - 14 Casper & Bon Nghiêm (feat (mp3cut.net).mp3">
+</audio>
+
+<audio id="clickSound">
+    <source src="click.mp3">
+</audio>
+
+<!-- GAME -->
+<div class="card" id="game">
+
+    <div class="title">💖 Em có đồng ý làm vợ anh không?</div>
+
+    <button class="btn yes" onclick="yes()">💍 Có</button>
+    <button class="btn no" id="noBtn">❌ Không</button>
+
+    <div id="letter">
+        💌 Anh không hứa giàu sang...<br>
+        nhưng anh hứa sẽ luôn yêu em ❤️
+    </div>
+
+    <div id="result">
+        <div class="ring">💍</div>
+        Anh biết mà… em chọn anh ❤️
+    </div>
+
+</div>
+
+<script>
+
+const intro=document.getElementById("intro");
+const game=document.getElementById("game");
+const noBtn=document.getElementById("noBtn");
+const music=document.getElementById("music");
+const clickSound=document.getElementById("clickSound");
+
+/* START */
+function startGame(){
+    intro.style.opacity="0";
+    setTimeout(()=>{
+        intro.style.display="none";
+        game.style.display="block";
+    },800);
+}
+
+/* ❌ NO MOVE */
+function moveNo(){
+    const pad=120;
+    noBtn.style.left=Math.random()*(window.innerWidth-pad)+"px";
+    noBtn.style.top=Math.random()*(window.innerHeight-pad)+"px";
+}
+
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",(e)=>{e.preventDefault();moveNo();});
+noBtn.addEventListener("click",(e)=>{e.preventDefault();moveNo();});
+
+/* 💍 YES */
+function yes(){
+
+    clickSound.currentTime=0;
+    clickSound.play().catch(()=>{});
+
+    // music fade
+    music.volume=0;
+    music.play().catch(()=>{});
+
+    let v=0;
+    let fade=setInterval(()=>{
+        if(v<0.85){v+=0.05;music.volume=v;}
+        else clearInterval(fade);
+    },120);
+
+    document.getElementById("letter").style.display="block";
+    document.getElementById("result").style.display="block";
+
+    hearts();
+    confetti();
+}
+
+/* 💖 HEARTS (optimized) */
+function hearts(){
+    setInterval(()=>{
+        let h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="💖";
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=(14+Math.random()*20)+"px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),5000);
+    },250);
+}
+
+/* 🎉 CONFETTI */
+function confetti(){
+    setInterval(()=>{
+        let c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=["#ff4d6d","#ffd166","#06d6a0","#4cc9f0"][Math.floor(Math.random()*4)];
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),4500);
+    },90);
+}
+
+</script>
+
+</body>
+</html>
